@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class KontakController
+{
+    public function index() {
+    return view('kontak');
+}
+
+
+    public function kirim(Request $request)
+    {
+        $nama = $request->nama;
+        $email = $request->email;
+        $no_hp = $request->no_hp;
+        $pesan = $request->pesan;
+
+        $text = "Nama: $nama\nEmail: $email\nNo. HP: $no_hp\nPesan: $pesan";
+        $no_tujuan = "6281228187656"; 
+        $url = "https://api.whatsapp.com/send?phone=$no_tujuan&text=" . urlencode($text);
+
+        return redirect()->away($url);
+    }
+
+}
